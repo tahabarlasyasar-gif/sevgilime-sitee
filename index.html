@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabiya'ma</title>
+<style>
+  body {
+    background-color: #ffe6f0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    text-align: center;
+    color: #d63384;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background-color: #ff4d79;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff1a66;
+  }
+
+  input {
+    padding: 10px;
+    border: 2px solid #ff6699;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .hearts {
+    position: absolute;
+    font-size: 25px;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+  }
+
+  #message {
+    max-width: 500px;
+    color: #b30059;
+    font-size: 18px;
+    margin: 20px;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <div id="step1">
+    <h1>Evet Canım Sevgilim Zamanı Gelmedimi? 💖<br>Rabiya'm Yavrum butona tıkla❤️</h1>
+    <button onclick="nextStep(2)">Tıkla ❤️</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <h1>Hayatının aşkının adını yaz 💞</h1>
+    <input type="text" id="nameInput" placeholder="Adını yaz...">
+    <button onclick="checkName()">Tamam 💌</button>
+  </div>
+
+  <div id="step3" class="hidden">
+    <div id="message">
+      <p>
+        Aşkım sana kaba davranıyorum, üzüyorum, ben bunu asla istemedim...<br><br>
+        Ama cidden içimde bir boşluk var ve kendimi yalnız hissediyorum 💔<br><br>
+        Şimdi bu yaşadığımız defteri kapatarak işin en başına dönüp,<br>
+        ilk zamanlar gibi olmaya ne dersin? Canım sevgilim ❤️
+      </p>
+    </div>
+    <button onclick="nextStep(4)">Okudum 💌</button>
+  </div>
+
+  <div id="step4" class="hidden">
+    <h2>Ne diyorsun sevgilim?</h2>
+    <button onclick="yesLove()">EVETTT 💖</button>
+    <button onclick="noLove()">hayır senden nefret ediyorum 💔</button>
+  </div>
+
+  <div id="step5" class="hidden">
+    <h1>Seni çok seviyorum yavrum 💞<br><br>Şimdi tüm mesajları silip en başa dönelim...<br>Instagramına bak ❤️😻😍</h1>
+  </div>
+
+  <script>
+    function nextStep(n) {
+      document.querySelectorAll('div[id^="step"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step' + n).classList.remove('hidden');
+    }
+
+    function checkName() {
+      const name = document.getElementById('nameInput').value.trim().toLowerCase();
+      if (name === "taha" || name === "taham") {
+        nextStep(3);
+        createHearts();
+      } else {
+        alert("Yanlış isim aşkım 💔");
+      }
+    }
+
+    function yesLove() {
+      nextStep(5);
+      createHearts();
+    }
+
+    function noLove() {
+      alert(":( üzgünüm... 💔");
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("hearts");
+        heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🤍";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
